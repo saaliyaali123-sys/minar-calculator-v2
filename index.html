@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+  name="description"
+  content="Otumavu, dhammadai, adhirasam and other homemade snacks available at Udangudi. Price calculator and bill generator; order on WhatsApp."
+/>
+  <title>Minar Homemade Snacks - Price Calculator</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ae6c08">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="brandname">
+  <h1>Minar</h1>
+  <p>Homemade snacks</p>
+    </div>
+    <div class="description">
+      <p>Pure &bull; Healthy &bull; Homemade</p>
+    </div>
+    <div class="quote">
+      <p>Good Food</p>
+      <p>Brings People Together</p>
+    </div>
+  </header>
+
+  <main>
+   
+    <div class="main-div">
+
+      <section>
+      <h2 style="text-align: start;margin-left: 0.5rem;">Price Calculator</h2>
+      </section>
+
+      <section class="about">
+  <div class="about-card">
+    <h2>Homemade Snacks from Udangudi</h2>
+    <p>
+      We freshly prepare and deliver homemade snacks. Use our price calculator to work out your order total quickly
+      and share the bill as a PDF on WhatsApp.
+    </p>
+    <div class="about-info">
+      
+      <a class="about-order" href="https://wa.me/919443995457">Order on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+  
+
+      <section class="main-section">
+
+        <!-- Otumavu -->
+   <div class="product-div"> 
+
+    <div class="name-div">
+  <h3 id="otumavu-name">ஒட்டுமாவு</h3>
+  <p>1/4 kg - Rs.80</p>
+    </div>
+
+    <select id="o-select-el">
+  <option>kg</option>
+  <option>p</option>
+  </select>
+  
+    <div class="input-div">
+  <input type='number' id="input-price" placeholder="Price (₹)">
+    </div>
+
+    <div class="input-div">
+  <input type='text' id="input-el" placeholder="Quantity">
+    </div>
+
+    <div class="button-div">
+  <button id="result-btn" onclick="amountCalculate(oInputPrice,oInput,oAnsEl)">RESULT</button>
+    </div>
+
+    <div class="span-div">
+  <span id="ans-el">Rs. 0</span>
+    </div>
+  
+   </div>
+
+   <!-- Dhammadai -->
+   <div class="product-div"> 
+
+    <div class="name-div">
+  <h3>தம்மடை</h3>
+  <p>1 Packet - Rs.80</p>
+    </div>
+
+    <select id="d-select-el">
+  <option>p</option>
+  <option>kg</option>
+  </select>
+
+    <div class="input-div">
+  <input type='number' id="d-input-price" placeholder="Price (₹)">
+    </div>
+
+    <div class="input-div">
+  <input type='text' id="d-input-el" placeholder="Quantity">
+    </div>
+
+    <div class="button-div">
+  <button id="d-result-btn" onclick="amountCalculate(dInputPrice,dInput,dAnsEl)">RESULT</button>
+    </div>
+
+    <div class="span-div">
+  <span id="d-ans-el">Rs. 0</span>
+    </div>
+  
+    </div>
+
+    <!-- Adhirasam -->
+    <div class="product-div"> 
+  
+      <div class="name-div">
+  <h3>அதிரசம்</h3>
+  <p>1 Packet - Rs.70</p>
+      </div>
+
+      <select id="a-select-el">
+  <option>p</option>
+  <option>Nos</option>
+  </select>
+
+      <div class="input-div">
+  <input type='number' id="a-input-price" placeholder="Price (₹)">
+    </div>
+
+      <div class="input-div">
+  <input type='number' inputmode='decimal' id="a-input-el" placeholder="Quantity">
+      </div>
+
+      <div class="button-div">
+  <button id="a-result-btn" onclick="amountCalculate(aInputPrice,aInput,aAnsEl)">RESULT</button>
+      </div>
+
+      <div class="span-div">
+  <span id="a-ans-el">Rs. 0</span>
+      </div>
+  
+  </div>
+
+  <!-- chips -->
+  <div class="product-div">
+
+    <div class="chips-name-div">
+  <h3>சிப்ஸ்</h3>
+  <select id="select-el">
+  <option disabled selected>Select Chips</option>
+  <option value="1">நேந்திரம்</option>
+  <option value="2">உருளை</option>
+  <option value="3">மரவள்ளி</option>
+  <option value="4">குச்சி</option>
+  </select>
+  <p>1 Packet - <span id="price-el">Price</span></p>
+  </div>
+
+  <select id="c-select-el">
+  <option>100 g</option>
+  <option>150 g</option>
+  <option>200 g</option>
+  <option>250 g</option>
+  <option>500 g</option>
+  <option>1 kg</option>
+  </select>
+
+  <div class="input-div">
+  <input type='number' id="c-input-price" placeholder="Price (₹)">
+  </div>
+
+  <div class="input-div">
+  <input type='number' inputmode='decimal' id="c-input-el" placeholder="Quantity">
+  </div>
+
+  <div class="button-div">
+  <button id="c-result-btn" onclick="priceCalculate()">RESULT</button>
+  </div>
+
+  <div class="span-div">
+  <span id="c-ans-el">Rs. 0</span>
+  </div>
+  
+  <div class='add-btn-div'>
+  <button id="c-add-btn">+</button>
+  </div>
+
+  </div>
+
+  <!-- Panju mittai -->
+  <div class="product-div"> 
+
+    <div class="name-div">
+  <h3>பஞ்சு மிட்டாய்</h3>
+  <p>1 Box - Rs.40</p>
+    </div>
+
+    <select id="p-select-el">
+  <option>box</option>
+  </select>
+
+    <div class="input-div">
+  <input type='number' id="p-input-price" placeholder="Price (₹)">
+    </div>
+
+    <div class="input-div">
+  <input type='number' inputmode='decimal' id="p-input-el" placeholder="Quantity">
+    </div>
+
+    <div class="button-div">
+  <button id="p-result-btn" onclick="amountCalculate(pInputPrice,pInput,pAnsEl)">RESULT</button>
+    </div>
+
+    <div class="span-div">
+  <span id="p-ans-el">Rs. 0</span>
+    </div>
+  
+  </div>
+
+  <!-- kaisuthu muruku -->
+  <div class="product-div"> 
+  
+      <div class="name-div no-unit">
+  <h3>கைசுத்து முறுக்கு</h3>
+  <p>1 Packet - Rs.70</p>
+      </div>
+
+      <div class="input-div">
+  <input type='number' inputmode='decimal' id="k-input-price" placeholder="Price (₹)">
+    </div>
+
+      <div class="input-div">
+  <input type='number' inputmode='decimal' id="k-input-el" placeholder="Quantity">
+      </div>
+
+      <div class="button-div">
+  <button id="k-result-btn" onclick="amountCalculate(kInputPrice,kInput,kAnsEl)">RESULT</button>
+      </div>
+
+      <div class="span-div">
+  <span id="k-ans-el">Rs. 0</span>
+      </div>
+  
+  </div>
+
+  <!-- ambal chinna muruku -->
+  <div class="product-div"> 
+  
+      <div class="name-div no-unit">
+  <h3>அம்பாள் சின்ன முறுக்கு</h3>
+  <p>1 Packet - Rs.40</p>
+      </div>
+
+      <div class="input-div">
+  <input type='number' inputmode='decimal' id="cm-input-price" placeholder="Price (₹)">
+    </div>
+
+      <div class="input-div">
+  <input type='number' inputmode='decimal' id="cm-input-el" placeholder="Quantity">
+      </div>
+
+      <div class="button-div">
+  <button id="cm-result-btn" onclick="amountCalculate(cmInputPrice,cmInput,cmAnsEl)">RESULT</button>
+      </div>
+
+      <div class="span-div">
+  <span id="cm-ans-el">Rs. 0</span>
+      </div>
+  
+  </div>
+
+  <!-- ambal periya muruku -->
+  <div class="product-div"> 
+  
+      <div class="name-div no-unit">
+  <h3>அம்பாள் பெரிய முறுக்கு</h3>
+  <p>1 Packet - Rs.90</p>
+      </div>
+
+      <div class="input-div">
+  <input type='number' inputmode='decimal' id="pm-input-price" placeholder="Price (₹)">
+    </div>
+
+      <div class="input-div">
+  <input type='number' inputmode='decimal' id="pm-input-el" placeholder="Quantity">
+      </div>
+
+      <div class="button-div">
+  <button id="pm-result-btn" onclick="amountCalculate(pmInputPrice,pmInput,pmAnsEl)">RESULT</button>
+      </div>
+
+      <div class="span-div">
+  <span id="pm-ans-el">Rs. 0</span>
+      </div>
+  
+  </div>
+
+  <!-- achu muruku -->
+  <div class="product-div"> 
+  
+      <div class="name-div no-unit">
+  <h3>அச்சு முறுக்கு</h3>
+  <p>1 Packet - Rs.40</p>
+      </div>
+
+      <div class="input-div">
+  <input type='number' inputmode='decimal' id="am-input-price" placeholder="Price (₹)">
+    </div>
+
+      <div class="input-div">
+  <input type='number' inputmode='decimal' id="am-input-el" placeholder="Quantity">
+      </div>
+
+      <div class="button-div">
+  <button id="am-result-btn" onclick="amountCalculate(amInputPrice,amInput,amAnsEl)">RESULT</button>
+      </div>
+
+      <div class="span-div">
+  <span id="am-ans-el">Rs. 0</span>
+      </div>
+  
+  </div>
+
+      </section>
+
+    <section class="last-section">
+  <div class="product-div total-row">
+    <div class="button-div"><button id="total-btn">TOTAL</button></div>
+    <div class="span-div"><span id="total-el">Rs. 0</span></div>
+  </div>
+</section>
+
+    </div>
+    
+  <div class="order-panel">
+    
+    <div id="name-date-div">
+      <div class="customer-div">
+      <label for="name">NAME</label>
+      <input type="text" id="name">
+      </div>
+
+      <div class="customer-div">
+      <label for="date">DATE</label>
+      <input type="date" id="date">
+      </div>
+    </div>
+
+       <button id="bill-el" onclick="getBill()">GET BILL</button>
+
+  </div>
+
+   
+  </main>
+  
+
+  <!-- bill -->
+  <div id="pop-up">
+    <div class="heading">
+    <h2>Minar</h2>
+    <p>Homemade snacks</p>
+    </div>
+    <h3>Sales Bill</h3>
+    <div class="name-date">
+    <p id="name-bill">Name: </p>
+    <p id="date-bill">Date: </p>
+    </div>
+
+    <span class="crossmark no-pdf">❌</span>
+
+    <table>
+      <thead>
+      <tr>
+        <th>S.No</th>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Price</th>
+      </tr>
+      </thead>
+
+      <tbody id="table-body">
+
+      </tbody>
+    </table>
+    
+    <div id="total-div"></div>
+
+    <!-- share buttons (no-pdf = not printed inside the pdf) -->
+    <div class="bill-btns no-pdf">
+      <button id="share-btn">WHATSAPP</button>
+      <button id="download-btn">DOWNLOAD</button>
+    </div>
+    
+  </div>
+
+  <!-- result button popup -->
+  <div id="result-pop-up" class="general-popup">
+ <p>Please select chips</p>
+ <button id="ok-btn">OK</button>
+
+  </div>
+
+  <div id="close-pop-up" class="general-popup">
+ <p>Close this bill? All entered data will be lost.</p>
+ <div class="two-btn">
+ <button id="bill-ok-btn">OK</button>
+ <button id="bill-cancel-btn">CANCEL</button>
+ </div>
+
+  </div>
+
+
+  <div id="over-lay"></div>
+  <footer>
+    <h3>Minar</h3>
+    <p>Homemade with care</p>
+  </footer>
+  
+
+  <!-- makes the pdf (needs internet) -->
+  <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.14.0/dist/html2pdf.bundle.min.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
