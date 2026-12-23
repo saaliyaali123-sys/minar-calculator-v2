@@ -280,8 +280,15 @@ footer{
   margin:auto;
 }
 .two-btn{
-  display:flex;
-  
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.two-btn button{
+  flex: 1;          /* both buttons get equal width */
+  margin: 0;
+  padding: 0.6rem 0;
 }
 
 .name-date{
@@ -697,6 +704,9 @@ main{
   #bill-el:hover{
     background-color: rgb(200, 149, 21);
   }
+  #share-btn:hover{
+    background-color: #11b04b;
+}
 }
 html{
   overscroll-behavior-y: contain;
@@ -712,7 +722,7 @@ html{
   flex: 1;
 }
 #share-btn{
-  background-color: #11b04b;
+  background-color: #07983c;
 }
 
 /* the copy of the bill used for the pdf: same look on phone and computer */
