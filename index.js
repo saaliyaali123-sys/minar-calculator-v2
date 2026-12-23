@@ -171,7 +171,7 @@ addBtn.addEventListener("click",function(){
    <td>${cAnsEl.textContent}</td>
 </tr>
 ` 
-chips.options[chips.selectedIndex].disabled = true;
+// chips.options[chips.selectedIndex].disabled = true;
 chips.selectedIndex = 0;   
 chipsPrice.textContent = "Price";
 
@@ -213,7 +213,7 @@ sNumber ++;
 cInput.value = "";
 cAnsEl.textContent = "Rs. 0";
 cInputPrice.value = '';
-chips.options[chips.selectedIndex].disabled = true;
+// chips.options[chips.selectedIndex].disabled = true;
 chips.selectedIndex = 0;   
 chipsPrice.textContent = "Price";
  }
@@ -250,19 +250,20 @@ function getBill(){
    amountCalculate(pmInputPrice, pmInput, pmAnsEl);
    amountCalculate(amInputPrice, amInput, amAnsEl);
 
-let oUnit = document.getElementById('o-select-el')
-let oUnitName = oUnit.options[oUnit.selectedIndex].text;
-let dUnit = document.getElementById('d-select-el')
-let dUnitName = dUnit.options[dUnit.selectedIndex].text;
-let aUnit = document.getElementById('a-select-el')
-let aUnitName = aUnit.options[aUnit.selectedIndex].text;
-let cUnit = document.getElementById('c-select-el')
-let cUnitName = cUnit.options[cUnit.selectedIndex].text;
-let overLay = document.getElementById("over-lay");
-let tableBody = document.getElementById("table-body");
-  billEl.style.display = "block";
-  overLay.style.display = "block";
- let product =[
+  let oUnit = document.getElementById('o-select-el')
+  let oUnitName = oUnit.options[oUnit.selectedIndex].text;
+  let dUnit = document.getElementById('d-select-el')
+  let dUnitName = dUnit.options[dUnit.selectedIndex].text;
+  let aUnit = document.getElementById('a-select-el')
+  let aUnitName = aUnit.options[aUnit.selectedIndex].text;
+  let cUnit = document.getElementById('c-select-el')
+  let cUnitName = cUnit.options[cUnit.selectedIndex].text;
+  let overLay = document.getElementById("over-lay");
+  let tableBody = document.getElementById("table-body");
+    billEl.style.display = "block";
+    overLay.style.display = "block";
+
+  let product =[
    {
       name: "ஒட்டுமாவு",
       quantity: oInput.value +' '+ oUnitName,
@@ -305,9 +306,9 @@ let tableBody = document.getElementById("table-body");
    }
  ]  
    
- for(let array of product){
+    for(let array of product){
    
-   if(Number((array.price).replace('Rs.','')) > 0){
+    if(Number((array.price).replace('Rs.','')) > 0){
    tableBody.innerHTML += `
 <tr>
    <td>${sNumber}</td>
@@ -414,9 +415,6 @@ billOkBtn.addEventListener("click",function(){
    billDate.textContent = "Date: "
    changedDate = "";
 
-   for(let option of chips.options){
-      option.disabled = false;
-   }
    chips.selectedIndex = 0;
 chipsPrice.textContent = "Price";
   
