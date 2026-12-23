@@ -279,6 +279,11 @@ footer{
   width:auto;
   margin:auto;
 }
+/* chips-popup-ok-btn */
+#ok-btn{
+  width:auto;
+  padding: 0.5rem 1rem;
+}
 .two-btn{
   display: flex;
   justify-content: center;
