@@ -81,7 +81,7 @@ let overLay = document.getElementById("over-lay");
       resultPopup.style.display ="block";
       overLay.style.display = "block";
     } else if(input > 0 && price > 0) {
-      let result = input * price;
+      let result = Math.round(input * price);
       cAnsEl.innerText = "Rs. "+result;
     }  
 }
@@ -189,8 +189,36 @@ sNumber++
 let total;
 let totalBtn = document.getElementById("total-btn")
 let totalEl = document.getElementById("total-el");
+const grandTotalSpan = document.getElementById('grand-total');
+const munbaakiInput = document.getElementById('munbaaki-el');
+let grandTotal;
+let paidInput = document.getElementById('paid-el');
+let balanceSpan = document.getElementById('balance-el');
+let balance;
+// calculate every filled product, even if RESULT was not pressed
+function calculateAll(){
+   amountCalculate(oInputPrice, oInput, oAnsEl);
+   amountCalculate(dInputPrice, dInput, dAnsEl);
+   amountCalculate(aInputPrice, aInput, aAnsEl);
+   amountCalculate(pInputPrice, pInput, pAnsEl);
+   amountCalculate(kInputPrice, kInput, kAnsEl);
+   amountCalculate(cmInputPrice, cmInput, cmAnsEl);
+   amountCalculate(pmInputPrice, pmInput, pmAnsEl);
+   amountCalculate(amInputPrice, amInput, amAnsEl);
+   if(chips.selectedIndex > 0) priceCalculate();
+}
+
+function updateAmounts(){
+   totalEl.innerText = "Rs. " + showTotal;
+   grandTotal = showTotal + Number(munbaakiInput.value);
+   balance = grandTotal - Number(paidInput.value);
+   grandTotalSpan.textContent = 'Rs. ' + grandTotal;
+   balanceSpan.textContent = 'Rs. ' + balance;
+}
+
 
 totalBtn.addEventListener("click",function(){
+   calculateAll();
    let cUnit = document.getElementById('c-select-el')
    let cUnitName = cUnit.options[cUnit.selectedIndex].text;
    let chipsName = chips.options[chips.selectedIndex].text;
@@ -217,9 +245,12 @@ cInputPrice.value = '';
 chips.selectedIndex = 0;   
 chipsPrice.textContent = "Price";
  }
- totalEl.innerText = "Rs. "+showTotal;
- 
+ updateAmounts();
 })
+
+//munbaaki,grand total
+munbaakiInput.addEventListener("input", updateAmounts);
+paidInput.addEventListener("input", updateAmounts);
    
 
 
@@ -241,14 +272,7 @@ function getBill(){
    } else {
       changedDate = "";
    }
-   amountCalculate(oInputPrice, oInput, oAnsEl);
-   amountCalculate(dInputPrice, dInput, dAnsEl);
-   amountCalculate(aInputPrice, aInput, aAnsEl);
-   amountCalculate(pInputPrice, pInput, pAnsEl);
-   amountCalculate(kInputPrice, kInput, kAnsEl);
-   amountCalculate(cmInputPrice, cmInput, cmAnsEl);
-   amountCalculate(pmInputPrice, pmInput, pmAnsEl);
-   amountCalculate(amInputPrice, amInput, amAnsEl);
+   calculateAll();
 
   let oUnit = document.getElementById('o-select-el')
   let oUnitName = oUnit.options[oUnit.selectedIndex].text;
@@ -336,8 +360,18 @@ tableBody.innerHTML += `
 ` 
  }
 
+updateAmounts();
+
 totalDiv.innerHTML += `
-<p>Total Amount = Rs. ${showTotal}</p>`
+<p><span>Total Amount</span><span>Rs. ${showTotal}</span></p>
+<p><span>முன்பாக்கி</span><span>Rs. ${Number(munbaakiInput.value)}</span></p>
+<p class="bold-line"><span>Grand Total</span><span>Rs. ${grandTotal}</span></p>`;
+
+if(Number(paidInput.value) > 0){
+  totalDiv.innerHTML += `
+  <p><span>Paid (வரவு)</span><span>Rs. ${Number(paidInput.value)}</span></p>
+  <p class="bold-line"><span>Balance (மீதி)</span><span>Rs. ${balance}</span></p>`;
+}
 
 nameInput = document.getElementById("name");
 billName = document.getElementById("name-bill");
@@ -371,6 +405,9 @@ billOkBtn.addEventListener("click",function(){
    totalEl.innerText = "Rs. "+ finalTotal;
 
    showTotal = 0;
+   munbaakiInput.value = "";
+   paidInput.value = "";
+   updateAmounts();
    oInput.value = "";
    dInput.value = "";
    aInput.value = "";
@@ -513,3 +550,6 @@ shareBtn.addEventListener("click", async function(){
    }
    shareBtn.textContent = "WHATSAPP";
 });
+
+
+

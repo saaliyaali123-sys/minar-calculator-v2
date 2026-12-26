@@ -346,7 +346,13 @@ th,td{
 #pop-up{
   font-size: 1.1rem;
 }
-#total-div{
+#total-div p{
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.5rem 0;
+}
+#total-div .bold-line{
   font-weight: bold;
 }
 .name-date{
@@ -786,4 +792,14 @@ html{
   .about-order{
     font-size: 0.85rem;
   }
+}
+
+.product-div.baaki-div{
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  gap:1rem;
+}
+.baaki-div input{
+  width: 9rem;
 }
